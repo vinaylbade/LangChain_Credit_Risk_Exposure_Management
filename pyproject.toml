@@ -1,0 +1,23 @@
+[project]
+name = "creditrisk-agent"
+version = "0.1.0"
+description = "Prototype: agentic counterparty exposure monitoring and limits management (LangChain / LangGraph)"
+requires-python = ">=3.10"
+dependencies = ["langchain>=1.0", "langgraph>=1.0", "langchain-core>=1.0", "pydantic>=2.5"]
+
+[project.optional-dependencies]
+llm = ["langchain-anthropic"]
+dev = ["pytest"]
+
+[project.scripts]
+creditrisk = "creditrisk.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
